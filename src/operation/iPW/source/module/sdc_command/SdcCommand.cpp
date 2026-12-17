@@ -438,12 +438,12 @@ int appendToCollection(ClientData, Tcl_Interp* interp, int objc, Tcl_Obj* const 
 {
   Tcl_Obj* result = Tcl_NewListObj(0, nullptr);
   for (int index = 1; index < objc; ++index) {
-    int item_num = 0;
+    Tcl_Size item_num = 0;
     Tcl_Obj** item_list = nullptr;
     if (Tcl_ListObjGetElements(interp, objv[index], &item_num, &item_list) != TCL_OK) {
       return TCL_ERROR;
     }
-    for (int item_idx = 0; item_idx < item_num; ++item_idx) {
+    for (Tcl_Size item_idx = 0; item_idx < item_num; ++item_idx) {
       Tcl_ListObjAppendElement(interp, result, item_list[item_idx]);
     }
   }
@@ -1605,7 +1605,7 @@ std::vector<Tcl_Obj*> SdcTclCmd::getOptionObjects(const std::string& name)
   if (SdcObject::getType(object) != SdcObjectType::kNone) {
     return {object};
   }
-  int count = 0;
+  Tcl_Size count = 0;
   Tcl_Obj** elements = nullptr;
   if (Tcl_ListObjGetElements(nullptr, object, &count, &elements) != TCL_OK) {
     throw std::invalid_argument(name + " requires an object list");
@@ -2550,7 +2550,7 @@ std::vector<std::string> parseObjectPatterns(const std::string& text, bool regex
   if (regexp && !text.empty() && text.front() != '{' && text.find('\\') != std::string::npos) {
     return {text};
   }
-  int count = 0;
+  Tcl_Size count = 0;
   const char** items = nullptr;
   if (Tcl_SplitList(SdcCommand::getInst().getInterp(), text.c_str(), &count, &items) != TCL_OK) {
     throw std::invalid_argument("invalid object pattern list");

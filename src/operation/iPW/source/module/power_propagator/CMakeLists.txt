@@ -4,7 +4,11 @@ add_library(ipw_power_propagator
 
 # 向量less 仿真器大量使用 std::popcount 做位并行的活动统计；
 # 只开 POPCNT 这一条整数指令（不改 -march，避免 FMA 收缩改变浮点结果、破坏逐字节回归）。
-target_compile_options(ipw_power_propagator PRIVATE $<$<COMPILE_LANGUAGE:CXX>:-mpopcnt>)
+include(CheckCXXCompilerFlag)
+check_cxx_compiler_flag("-mpopcnt" IPW_HAS_MPOPCNT)
+if(IPW_HAS_MPOPCNT)
+    target_compile_options(ipw_power_propagator PRIVATE $<$<COMPILE_LANGUAGE:CXX>:-mpopcnt>)
+endif()
 
 target_link_libraries(ipw_power_propagator
     PUBLIC

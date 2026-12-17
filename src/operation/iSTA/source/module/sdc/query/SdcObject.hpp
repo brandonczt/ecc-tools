@@ -44,11 +44,11 @@ class SdcObject
         result.push_back(value);
         return;
       }
-      int count = 0;
+      Tcl_Size count = 0;
       Tcl_Obj** elements = nullptr;
       if (Tcl_ListObjGetElements(nullptr, value, &count, &elements) != TCL_OK)
         throw std::invalid_argument("invalid object collection");
-      for (int index = 0; index < count; ++index)
+      for (Tcl_Size index = 0; index < count; ++index)
         append(elements[index], false, depth + 1);
     };
     append(object, true, 0);

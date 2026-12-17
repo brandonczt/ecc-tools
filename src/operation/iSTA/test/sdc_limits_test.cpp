@@ -143,7 +143,7 @@ int main(int argc, char** argv)
       require(interp.evalString(invalid) == TCL_ERROR, "invalid derate accepted");
   } else {
     eval("all_delay_corners");
-    int count = 0;
+    Tcl_Size count = 0;
     require(Tcl_ListObjLength(interp.getInterp(), Tcl_GetObjResult(interp.getInterp()), &count) == TCL_OK && count == 1,
             "single analysis corner must be selectable, not an empty no-op");
   }

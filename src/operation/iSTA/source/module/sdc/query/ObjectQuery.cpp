@@ -183,7 +183,7 @@ std::vector<std::string> parseObjectPatterns(Tcl_Interp* interp, const std::stri
   if (regexp && !text.empty() && text.front() != '{' && text.find('\\') != std::string::npos) {
     return {text};
   }
-  int count = 0;
+  Tcl_Size count = 0;
   const char** items = nullptr;
   if (Tcl_SplitList(interp, text.c_str(), &count, &items) != TCL_OK) {
     throw std::invalid_argument("invalid object pattern list");

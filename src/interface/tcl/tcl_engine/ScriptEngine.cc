@@ -165,7 +165,7 @@ void checkTclOption(TclOption* option, const char* option_name, Loc location)
 
 std::vector<std::string> TclOption::splitList(const char* val)
 {
-  int value_count = 0;
+  Tcl_Size value_count = 0;
   const char** value_list = nullptr;
   if (Tcl_SplitList(nullptr, val, &value_count, &value_list) != TCL_OK) {
     return {};
@@ -173,7 +173,7 @@ std::vector<std::string> TclOption::splitList(const char* val)
 
   std::vector<std::string> result;
   result.reserve(value_count);
-  for (int value_idx = 0; value_idx < value_count; value_idx++) {
+  for (Tcl_Size value_idx = 0; value_idx < value_count; value_idx++) {
     result.emplace_back(value_list[value_idx]);
   }
   Tcl_Free(reinterpret_cast<char*>(value_list));
@@ -220,14 +220,14 @@ void TclStringListListOption::setVal(const char* val)
     return;
   }
 
-  int outer_count = 0;
+  Tcl_Size outer_count = 0;
   const char** outer_value_list = nullptr;
   if (Tcl_SplitList(nullptr, val, &outer_count, &outer_value_list) != TCL_OK) {
     return;
   }
 
-  for (int outer_idx = 0; outer_idx < outer_count; outer_idx++) {
-    int inner_count = 0;
+  for (Tcl_Size outer_idx = 0; outer_idx < outer_count; outer_idx++) {
+    Tcl_Size inner_count = 0;
     const char** inner_value_list = nullptr;
     if (Tcl_SplitList(nullptr, outer_value_list[outer_idx], &inner_count, &inner_value_list) != TCL_OK) {
       Tcl_Free(reinterpret_cast<char*>(outer_value_list));
@@ -235,7 +235,7 @@ void TclStringListListOption::setVal(const char* val)
     }
 
     StrList value_list;
-    for (int inner_idx = 0; inner_idx < inner_count; inner_idx++) {
+    for (Tcl_Size inner_idx = 0; inner_idx < inner_count; inner_idx++) {
       value_list.emplace_back(inner_value_list[inner_idx]);
     }
     Tcl_Free(reinterpret_cast<char*>(inner_value_list));
@@ -254,14 +254,14 @@ TclStringListListListOption::TclStringListListListOption(const char* option_name
 
 void TclStringListListListOption::setVal(const char* val)
 {
-  int outer_count = 0;
+  Tcl_Size outer_count = 0;
   const char** outer_value_list = nullptr;
   if (Tcl_SplitList(nullptr, val, &outer_count, &outer_value_list) != TCL_OK) {
     return;
   }
 
-  for (int outer_idx = 0; outer_idx < outer_count; outer_idx++) {
-    int middle_count = 0;
+  for (Tcl_Size outer_idx = 0; outer_idx < outer_count; outer_idx++) {
+    Tcl_Size middle_count = 0;
     const char** middle_value_list = nullptr;
     if (Tcl_SplitList(nullptr, outer_value_list[outer_idx], &middle_count, &middle_value_list) != TCL_OK) {
       Tcl_Free(reinterpret_cast<char*>(outer_value_list));
@@ -269,8 +269,8 @@ void TclStringListListListOption::setVal(const char* val)
     }
 
     StrListList value_list;
-    for (int middle_idx = 0; middle_idx < middle_count; middle_idx++) {
-      int inner_count = 0;
+    for (Tcl_Size middle_idx = 0; middle_idx < middle_count; middle_idx++) {
+      Tcl_Size inner_count = 0;
       const char** inner_value_list = nullptr;
       if (Tcl_SplitList(nullptr, middle_value_list[middle_idx], &inner_count, &inner_value_list) != TCL_OK) {
         Tcl_Free(reinterpret_cast<char*>(middle_value_list));
@@ -279,7 +279,7 @@ void TclStringListListListOption::setVal(const char* val)
       }
 
       StrList inner_value;
-      for (int inner_idx = 0; inner_idx < inner_count; inner_idx++) {
+      for (Tcl_Size inner_idx = 0; inner_idx < inner_count; inner_idx++) {
         inner_value.emplace_back(inner_value_list[inner_idx]);
       }
       Tcl_Free(reinterpret_cast<char*>(inner_value_list));
@@ -301,14 +301,14 @@ TclStringListListListListOption::TclStringListListListListOption(const char* opt
 
 void TclStringListListListListOption::setVal(const char* val)
 {
-  int outer_count = 0;
+  Tcl_Size outer_count = 0;
   const char** outer_value_list = nullptr;
   if (Tcl_SplitList(nullptr, val, &outer_count, &outer_value_list) != TCL_OK) {
     return;
   }
 
-  for (int outer_idx = 0; outer_idx < outer_count; outer_idx++) {
-    int middle_count = 0;
+  for (Tcl_Size outer_idx = 0; outer_idx < outer_count; outer_idx++) {
+    Tcl_Size middle_count = 0;
     const char** middle_value_list = nullptr;
     if (Tcl_SplitList(nullptr, outer_value_list[outer_idx], &middle_count, &middle_value_list) != TCL_OK) {
       Tcl_Free(reinterpret_cast<char*>(outer_value_list));
@@ -316,8 +316,8 @@ void TclStringListListListListOption::setVal(const char* val)
     }
 
     StrListListList value_list;
-    for (int middle_idx = 0; middle_idx < middle_count; middle_idx++) {
-      int inner_count = 0;
+    for (Tcl_Size middle_idx = 0; middle_idx < middle_count; middle_idx++) {
+      Tcl_Size inner_count = 0;
       const char** inner_string_list = nullptr;
       if (Tcl_SplitList(nullptr, middle_value_list[middle_idx], &inner_count, &inner_string_list) != TCL_OK) {
         Tcl_Free(reinterpret_cast<char*>(middle_value_list));
@@ -326,8 +326,8 @@ void TclStringListListListListOption::setVal(const char* val)
       }
 
       StrListList inner_value_list;
-      for (int inner_idx = 0; inner_idx < inner_count; inner_idx++) {
-        int leaf_count = 0;
+      for (Tcl_Size inner_idx = 0; inner_idx < inner_count; inner_idx++) {
+        Tcl_Size leaf_count = 0;
         const char** leaf_value_list = nullptr;
         if (Tcl_SplitList(nullptr, inner_string_list[inner_idx], &leaf_count, &leaf_value_list) != TCL_OK) {
           Tcl_Free(reinterpret_cast<char*>(inner_string_list));
@@ -337,7 +337,7 @@ void TclStringListListListListOption::setVal(const char* val)
         }
 
         StrList leaf_value;
-        for (int leaf_idx = 0; leaf_idx < leaf_count; leaf_idx++) {
+        for (Tcl_Size leaf_idx = 0; leaf_idx < leaf_count; leaf_idx++) {
           leaf_value.emplace_back(leaf_value_list[leaf_idx]);
         }
         Tcl_Free(reinterpret_cast<char*>(leaf_value_list));

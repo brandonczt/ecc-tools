@@ -16,7 +16,7 @@ int writeSdcCommand(ClientData, Tcl_Interp* interp, int objc, Tcl_Obj* const obj
   try {
     std::optional<std::string> filename;
     for (int index = 1; index < objc; ++index) {
-      int length = 0;
+      Tcl_Size length = 0;
       const char* text = Tcl_GetStringFromObj(objv[index], &length);
       const std::string argument(text, length);
       if (argument == "-nosplit") {

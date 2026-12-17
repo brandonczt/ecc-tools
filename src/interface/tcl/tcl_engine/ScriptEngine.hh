@@ -30,6 +30,10 @@
   #include <tcl.h>
 #endif
 
+#ifndef TCL_SIZE_MAX
+using Tcl_Size = int;
+#endif
+
 #include <cassert>
 #include <cstdlib>
 #include <map>
